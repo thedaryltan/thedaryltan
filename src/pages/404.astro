@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist on thedaryltan.com.">
+  <main id="main" class="missing">
+    <h1>Nothing on file</h1>
+    <p>This page does not exist, or it has moved. <a href="/">Go to the home page</a>.</p>
+  </main>
+</Base>
+
+<style>
+  .missing {
+    padding: var(--space-6) var(--gutter);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-3);
+  }
+</style>
