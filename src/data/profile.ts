@@ -107,11 +107,31 @@ export type Credential = {
   badge?: string;
 };
 
-// Real certifications (28 Nov 2026). Dates, verification links and badge images still to come.
+// From Daryl's LinkedIn (28 Nov 2026). Credential IDs are deliberately not published.
+// Verification links and badge images still to come.
 export const credentials: Credential[] = [
-  { code: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec' },
-  { code: 'OSCP', name: 'OffSec Certified Professional', issuer: 'OffSec' },
-  { code: 'GCIH', name: 'GIAC Certified Incident Handler', issuer: 'GIAC' },
+  { code: 'OSED', name: 'OffSec Exploit Developer', issuer: 'OffSec', earned: 'Dec 2025' },
+  {
+    code: 'OSCP+',
+    name: 'OffSec Certified Professional+',
+    issuer: 'OffSec',
+    earned: 'Apr 2025, valid to Apr 2028',
+  },
+  { code: 'OSCP', name: 'OffSec Certified Professional', issuer: 'OffSec', earned: 'Apr 2025' },
+  {
+    code: 'GCIH',
+    name: 'GIAC Certified Incident Handler',
+    issuer: 'GIAC',
+    earned: 'Jul 2024, valid to Jul 2028',
+  },
+];
+
+// Smaller items, listed without badges. Newest first.
+export const alsoNoted: { title: string; detail: string }[] = [
+  { title: 'FIRST CVSS v3.1 Certificate', detail: 'FIRST, Feb 2026' },
+  { title: 'TISC 2025 participant', detail: 'Centre for Strategic Infocomm Technologies, Oct 2025' },
+  { title: 'Global OSINT Search Party CTF contestant', detail: 'Nov 2024' },
+  { title: 'GIAC Advisory Board member', detail: 'GIAC, since Jul 2024' },
 ];
 
 export const principles: { title: string; body: string }[] = [

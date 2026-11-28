@@ -5,6 +5,7 @@ import {
   journey,
   work,
   credentials,
+  alsoNoted,
   principles,
   isPlaceholder,
 } from '../data/profile';
@@ -100,7 +101,7 @@ import {
     </section>
 
     <section class="block" aria-labelledby="creds-title">
-      <div class="note">Badges link to public verification</div>
+      <div class="note">Most recent first</div>
       <div class="body">
         <h2 id="creds-title">Credentials</h2>
         <ul class="creds">
@@ -124,6 +125,17 @@ import {
                     {c.earned ? `, ${c.earned}` : ''}
                   </p>
                 </div>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="also-title">Also</h3>
+        <ul class="also">
+          {
+            alsoNoted.map((item) => (
+              <li>
+                {item.title}
+                <span class="also-detail">{item.detail}</span>
               </li>
             ))
           }
@@ -370,6 +382,27 @@ import {
     font-size: var(--step-0);
     letter-spacing: 0.02em;
     box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--rule);
+  }
+
+  .also-title {
+    font-size: var(--step-0);
+    margin: var(--space-4) 0 var(--space-1);
+  }
+
+  .also {
+    margin: 0;
+    padding-left: 1.1em;
+    max-width: var(--measure);
+  }
+
+  .also li + li {
+    margin-top: var(--space-1);
+  }
+
+  .also-detail {
+    display: block;
+    color: var(--graphite);
+    font-size: var(--step--1);
   }
 
   .cred h3 {
