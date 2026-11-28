@@ -1,0 +1,442 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  profile,
+  journey,
+  work,
+  credentials,
+  principles,
+  isPlaceholder,
+} from '../data/profile';
+---
+
+<Base
+  title="Daryl Tan, security professional"
+  description="Daryl Tan works in cybersecurity. Background, journey, selected work and how to get in touch."
+>
+  {
+    isPlaceholder && (
+      <p class="draft-notice">
+        Prototype. The journey is real; anything marked placeholder is sample copy.
+      </p>
+    )
+  }
+
+  <header class="site-header">
+    <a class="wordmark" href="/">thedaryltan.com</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-name">
+      <h1 id="hero-name" class="hero-name">{profile.name}</h1>
+      <p class="hero-line">
+        {profile.hero.before}{' '}
+        <mark class="redact">{profile.hero.redacted}</mark>{' '}
+        {profile.hero.after}
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="now">
+      <div class="note">Current focus</div>
+      <div class="body">
+        <h2 id="now">Now</h2>
+        {profile.now.map((para) => <p>{para}</p>)}
+      </div>
+    </section>
+
+    <section class="block" id="journey" aria-labelledby="journey-title">
+      <div class="note">Newest first</div>
+      <div class="body">
+        <h2 id="journey-title">How I got here</h2>
+      </div>
+      <ol class="journey">
+        {
+          journey.map((entry) => (
+            <li class="entry">
+              <div class="note">
+                <span class="entry-period">{entry.period}</span>
+                <span class="entry-org">{entry.organisation}</span>
+              </div>
+              <div class="body">
+                <h3>{entry.role}</h3>
+                <p>{entry.summary}</p>
+                {entry.proof && <a href={entry.proof.href}>{entry.proof.label}</a>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="note">Problem, my part, outcome</div>
+      <div class="body">
+        <h2 id="work-title">Selected work</h2>
+        <ul class="work">
+          {
+            work.map((item) => (
+              <li>
+                <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>{item.problem}</dd>
+                  <dt>My part</dt>
+                  <dd>{item.part}</dd>
+                  <dt>Outcome</dt>
+                  <dd>{item.outcome}</dd>
+                </dl>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="creds-title">
+      <div class="note">Badges link to public verification</div>
+      <div class="body">
+        <h2 id="creds-title">Credentials</h2>
+        <ul class="creds">
+          {
+            credentials.map((c) => (
+              <li class="cred">
+                {c.badge ? (
+                  <img class="cred-badge" src={c.badge} alt="" width="72" height="72" loading="lazy" />
+                ) : (
+                  <span class="cred-badge cred-seal" aria-hidden="true">
+                    {c.code}
+                  </span>
+                )}
+                <div>
+                  <h3>
+                    {c.verifyUrl ? <a href={c.verifyUrl}>{c.code}</a> : c.code}
+                    <span class="cred-name">{c.name}</span>
+                  </h3>
+                  <p class="cred-meta">
+                    {c.issuer}
+                    {c.earned ? `, ${c.earned}` : ''}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <div class="note">In my own words</div>
+      <div class="body">
+        <h2 id="how-title">How I work</h2>
+        {
+          principles.map((p) => (
+            <p>
+              <strong>{p.title}.</strong> {p.body}
+            </p>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="note">Usually replies within a few days</div>
+    <div class="body">
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      <ul class="contact-links">
+        {profile.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .draft-notice {
+    margin: 0;
+    max-width: none;
+    padding: var(--space-1) var(--gutter);
+    background: var(--amber);
+    color: #13233f;
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+  }
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--gutter);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+  }
+
+  .wordmark {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .site-header ul {
+    display: flex;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-header nav a {
+    color: var(--graphite);
+    text-decoration: none;
+  }
+
+  .site-header nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  /* Hero: the one bold moment. */
+  .hero {
+    padding: var(--space-5) var(--gutter) var(--space-6);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-name {
+    font-size: var(--step-hero);
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+    margin-bottom: var(--space-4);
+    margin-left: -0.04em;
+  }
+
+  .hero-line {
+    font-size: var(--step-2);
+    line-height: 1.35;
+    max-width: 32ch;
+    margin: 0;
+  }
+
+  .redact {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .redact::after {
+    content: '';
+    position: absolute;
+    inset: 0.12em -0.08em 0.02em;
+    background: var(--redaction);
+    transform-origin: right center;
+    animation: declassify 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+    animation-delay: 0.9s;
+  }
+
+  @keyframes declassify {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .redact::after {
+      display: none;
+    }
+  }
+
+  /* Report layout: a reviewer's margin column beside one reading column. */
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) var(--gutter) 0;
+  }
+
+  .note {
+    color: var(--graphite);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    margin-bottom: var(--space-1);
+  }
+
+  .body {
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-3);
+  }
+
+  h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-1);
+  }
+
+  .journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    grid-column: 1 / -1;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry .note {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entry-period {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .work {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .work > li {
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .work dl {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+    margin: var(--space-2) 0 0;
+    max-width: var(--measure);
+  }
+
+  .work dt {
+    color: var(--graphite);
+    font-family: var(--font-display);
+    font-size: var(--step--1);
+    padding-top: 0.2em;
+  }
+
+  .work dd {
+    margin: 0;
+  }
+
+  .creds {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--measure);
+  }
+
+  .cred {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cred-badge {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  /* Stand-in until Daryl's own earned badge images are added. */
+  .cred-seal {
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 800;
+    font-size: var(--step-0);
+    letter-spacing: 0.02em;
+    box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--rule);
+  }
+
+  .cred h3 {
+    margin: 0;
+  }
+
+  .cred-name {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .cred-meta {
+    margin: 0;
+    color: var(--graphite);
+    font-size: var(--step--1);
+  }
+
+  .contact {
+    margin-top: var(--space-5);
+    padding-bottom: var(--space-6);
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-email {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .block {
+      grid-template-columns: var(--margin-col) minmax(0, 1fr);
+      column-gap: var(--space-4);
+    }
+
+    .block > .note {
+      padding-top: 0.9em;
+    }
+
+    .hero {
+      padding-left: calc(var(--gutter) + var(--margin-col) + var(--space-4));
+    }
+
+    .hero-name {
+      margin-left: calc(-1 * (var(--margin-col) + var(--space-4)) - 0.04em);
+    }
+
+    .entry {
+      grid-template-columns: var(--margin-col) minmax(0, 1fr);
+      column-gap: var(--space-4);
+    }
+
+    .entry .note {
+      margin-bottom: 0;
+      padding-top: 0.15em;
+    }
+  }
+</style>
